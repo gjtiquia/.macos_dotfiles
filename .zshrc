@@ -40,6 +40,8 @@ alias lg="lazygit"
 alias ff="fastfetch"
 alias c="clear"
 alias q="exit"
+alias tn="tmux-new"
+alias tmux-new="~/.tmux/tmux-new.sh"
 
 # alias - dotfiles
 alias nvimrc="cd ~/.config/nvim"
