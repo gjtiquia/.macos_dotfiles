@@ -27,12 +27,23 @@ zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 # (so you can see the colors clearly while navigating)
 zstyle ':completion:*' menu select
 
+# Load the native Zsh line editor widget (for editing command in neovim)
+autoload -Uz edit-command-line
+zle -N edit-command-line
+
 # =======================================
 # BASE SETUP
 # - keybindings and aliases
 
+export EDITOR=nvim
+export MANPAGER='nvim +Man!'
+
 # vi keybindings
 bindkey -v
+
+# edit-command-line for vi keybindings
+# Press Esc to enter normal mode, then press v
+bindkey -M vicmd 'v' edit-command-line
 
 # alias - shortcuts
 alias v="nvim"
@@ -58,8 +69,10 @@ alias dotfiles="git --git-dir=$DOTFILES_HOME/$DOTFILES_GIT_DIR/ --work-tree=$DOT
 # setup local binaries
 export PATH="$PATH:$HOME/.local/bin"
 
-# android studio platform tools setup (eg. adb)
+# android studio platform tools (eg. adb) and build tools (eg. aapt)
 export PATH="$PATH:$HOME/Library/Android/sdk/platform-tools"
+export PATH="$PATH:$HOME/Library/Android/sdk/build-tools/36.1.0"
+
 
 # homebrew setup
 eval "$(/opt/homebrew/bin/brew shellenv)"
