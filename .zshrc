@@ -13,7 +13,8 @@ autoload -U colors && colors
 # PROMPT='%F{green}%n@%m%f:%F{blue}%~%f %# '
 
 # minimal with time in bash style: [time] currentDir $
-PROMPT='%F{green}[%D{%H:%M:%S}]%f %F{blue}%~%f %(!.#.$) '
+# PROMPT='%F{green}[%D{%H:%M:%S}]%f %F{blue}%~%f %(!.#.$) '
+PROMPT='%F{green}%D{%H:%M:%S}%f %F{blue}%~%f %(!.#.$) '
 
 # =======================================
 # oh-my-zsh minimalist version
