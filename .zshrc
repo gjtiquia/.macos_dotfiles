@@ -6,7 +6,14 @@
 # - replicating default prompt colors
 
 autoload -U colors && colors
-PROMPT='%F{green}%n@%m%f:%F{blue}%~%f %# '
+
+# appears before each command
+
+# default: user[n]ame@hostname:currentDir % (where % is zsh default, # if privileged)
+# PROMPT='%F{green}%n@%m%f:%F{blue}%~%f %# '
+
+# minimal with time in bash style: [time] currentDir $
+PROMPT='%F{green}[%D{%H:%M:%S}]%f %F{blue}%~%f %(!.#.$) '
 
 # =======================================
 # oh-my-zsh minimalist version
@@ -53,6 +60,7 @@ alias c="clear"
 alias q="exit"
 alias tn="tmux-new"
 alias tmux-new="~/.tmux/tmux-new.sh"
+alias cpwd="pwd | pbcopy"
 
 # alias - dotfiles
 alias nvimrc="cd ~/.config/nvim"
@@ -127,3 +135,6 @@ eval "$(zoxide init zsh)"
 eval "$(ifg --sh)"
 
 # =======================================
+
+# Unity CLI
+. "/Users/gjtiquia/.unity/env"
