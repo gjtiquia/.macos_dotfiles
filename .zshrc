@@ -24,9 +24,18 @@ autoload -Uz compinit
 compinit
 
 # Enable colors for the 'ls' command 
-# 'G' enables color, 'F' adds symbols (like / for dirs)
 export CLICOLOR=1
-alias ls='ls -GF'
+
+# 'G' enables color, 'F' adds symbols (like / for dirs)
+# alias ls='ls -GF'
+
+# https://github.com/eza-community/eza
+# 'F' adds symbols (like / for dirs)
+# 'G' display as grid
+# piping like 'ls -la | rg -i search_term' still works!
+# tree: --tree --level=2
+# git status: --git
+alias ls='eza --icons -F -G'
 
 # Tell the Zsh completion system to use the same colors as 'ls'
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
